@@ -341,7 +341,6 @@ export function useFitViewer() {
     result,
     error,
     file,
-    formatBytes,
-    state
+    formatBytes
   }
 }
