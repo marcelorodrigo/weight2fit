@@ -295,43 +295,43 @@ function downloadJson() {
   URL.revokeObjectURL(url)
 }
 
+async function decode(file: File) {
+  state.file = file
+  state.error = null
+  state.isLoading = true
+  state.result = null
+
+  try {
+    const decodeResult = await decodeFile(file)
+    if (decodeResult) state.result = decodeResult
+  } catch (err) {
+    if (err instanceof FitViewerError) {
+      state.error = err
+    } else {
+      state.error = new FitViewerError(
+        err instanceof Error ? err.message : 'Unknown error during decode',
+        'DECODE_ERROR',
+        err instanceof Error ? err : undefined
+      )
+    }
+    state.result = null
+  } finally {
+    state.isLoading = false
+  }
+}
+
+function clear() {
+  state.file = null
+  state.result = null
+  state.error = null
+  state.isLoading = false
+}
+
 export function useFitViewer() {
   const isLoading = computed(() => state.isLoading)
   const result = computed(() => state.result)
   const error = computed(() => state.error)
   const file = computed(() => state.file)
-
-  async function decode(file: File) {
-    state.file = file
-    state.error = null
-    state.isLoading = true
-    state.result = null
-
-    try {
-      const decodeResult = await decodeFile(file)
-      if (decodeResult) state.result = decodeResult
-    } catch (err) {
-      if (err instanceof FitViewerError) {
-        state.error = err
-      } else {
-        state.error = new FitViewerError(
-          err instanceof Error ? err.message : 'Unknown error during decode',
-          'DECODE_ERROR',
-          err instanceof Error ? err : undefined
-        )
-      }
-      state.result = null
-    } finally {
-      state.isLoading = false
-    }
-  }
-
-  function clear() {
-    state.file = null
-    state.result = null
-    state.error = null
-    state.isLoading = false
-  }
 
   return {
     decode,
@@ -341,7 +341,6 @@ export function useFitViewer() {
     result,
     error,
     file,
-    formatBytes,
-    state
+    formatBytes
   }
 }
