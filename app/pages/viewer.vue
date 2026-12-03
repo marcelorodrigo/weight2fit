@@ -5,7 +5,7 @@ usePageSeo({
   ogDescription: 'Decode and inspect FIT files in your browser. View weight scale data, activity records, and device information.'
 })
 
-const { state, decode, clear, downloadJson } = useFitViewer()
+const { file, result, isLoading, error, decode, clear, downloadJson } = useFitViewer()
 const errorMessage = ref<string>('')
 
 function handleFileSelect(file: File) {
@@ -69,20 +69,20 @@ function formatBytes(bytes: number): string {
               Upload FIT File
             </h2>
             <UBadge
-              v-if="state.file"
+              v-if="file"
               color="success"
               size="sm"
               class="max-w-full"
-              :title="state.file.name"
+              :title="file.name"
               :ui="{ label: 'truncate' }"
             >
-              {{ state.file.name }} ({{ formatBytes(state.file.size) }})
+              {{ file.name }} ({{ formatBytes(file.size) }})
             </UBadge>
           </div>
         </template>
 
         <FitFileDropzone
-          :disabled="state.isLoading"
+          :disabled="isLoading"
           @file-selected="handleFileSelect"
           @error="handleError"
         />
@@ -98,7 +98,7 @@ function formatBytes(bytes: number): string {
         />
 
         <div
-          v-if="state.isLoading"
+          v-if="isLoading"
           class="mt-6"
         >
           <UProgress
@@ -113,10 +113,10 @@ function formatBytes(bytes: number): string {
         </div>
 
         <UAlert
-          v-if="state.error && !state.isLoading"
+          v-if="error && !isLoading"
           icon="i-lucide-triangle-alert"
-          :title="state.error.message"
-          :description="`Error code: ${state.error.code}`"
+          :title="error.message"
+          :description="`Error code: ${error.code}`"
           color="error"
           variant="subtle"
           orientation="vertical"
@@ -130,7 +130,7 @@ function formatBytes(bytes: number): string {
         />
       </UCard>
 
-      <UCard v-if="state.result && !state.isLoading">
+      <UCard v-if="result && !isLoading">
         <template #header>
           <div class="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div class="min-w-0">
@@ -138,12 +138,12 @@ function formatBytes(bytes: number): string {
                 Decoded FIT File
               </h2>
               <p class="flex flex-wrap gap-x-2 text-sm text-muted">
-                <span>{{ state.result.messages.length }} messages</span>
-                <span>• {{ state.result.messageTypes.length }} message types</span>
+                <span>{{ result.messages.length }} messages</span>
+                <span>• {{ result.messageTypes.length }} message types</span>
                 <span
-                  v-if="state.result.profileVersion"
+                  v-if="result.profileVersion"
                 >
-                  • Profile v{{ state.result.profileVersion.major }}.{{ state.result.profileVersion.minor }}
+                  • Profile v{{ result.profileVersion.major }}.{{ result.profileVersion.minor }}
                 </span>
               </p>
             </div>
@@ -172,10 +172,10 @@ function formatBytes(bytes: number): string {
           </div>
         </template>
 
-        <FitMessageTabs :result="state.result" />
+        <FitMessageTabs :result="result" />
       </UCard>
 
-      <UCard v-if="!state.file && !state.isLoading && !state.result">
+      <UCard v-if="!file && !isLoading && !result">
         <template #header>
           <h2 class="text-lg font-semibold text-highlighted">
             Supported File Types
