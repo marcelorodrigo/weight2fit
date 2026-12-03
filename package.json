@@ -19,7 +19,7 @@
     "@iconify-json/simple-icons": "^1.2.105",
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/seo": "5.3.16",
-    "@takumi-rs/core": "2.14.0",
+    "@takumi-rs/core": "2.22.1",
     "@vueuse/core": "^15.1.0",
     "nuxt": "^4.7.1",
     "tailwindcss": "^4.3.5"
