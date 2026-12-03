@@ -24,6 +24,10 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2026-06-27',
 
+  // Bundled by @nuxtjs/seo v6. Needs server-rendered pages to convert, and the
+  // site ships a hand-written public/llms.txt, so it stays off.
+  aiReady: false,
+
   eslint: {
     config: {
       stylistic: {
@@ -37,9 +41,7 @@ export default defineNuxtConfig({
     enabled: false
   },
 
-  sitemap: {
-    sources: [
-      '/api/__sitemap__/urls'
-    ]
-  }
+  // Bundled by @nuxtjs/seo v6. Needs a server plus persistent asset storage,
+  // which this client-rendered SPA on Cloudflare Pages does not provide.
+  skewProtection: false
 })
