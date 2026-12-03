@@ -1,15 +1,14 @@
+import { ref } from 'vue'
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { useFitViewer } from '~/composables/useFitViewer'
 
 vi.mock('~/composables/useFitViewer', () => ({
   useFitViewer: vi.fn(() => ({
-    state: {
-      file: null,
-      result: null,
-      isLoading: false,
-      error: null
-    },
+    file: null,
+    result: null,
+    isLoading: false,
+    error: null,
     decode: vi.fn(),
     clear: vi.fn()
   }))
@@ -71,12 +70,10 @@ describe('viewer page', () => {
   it('shows loading state during decode', async () => {
     const mockUseFitViewer = vi.mocked(useFitViewer)
     mockUseFitViewer.mockReturnValue({
-      state: {
-        file: new File(['test'], 'test.fit', { type: 'application/octet-stream' }),
-        result: null,
-        isLoading: true,
-        error: null
-      },
+      file: ref(new File(['test'], 'test.fit', { type: 'application/octet-stream' })),
+      result: ref(null),
+      isLoading: ref(true),
+      error: ref(null),
       decode: vi.fn(),
       clear: vi.fn()
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -92,16 +89,14 @@ describe('viewer page', () => {
   it('shows error state when decode fails', async () => {
     const mockUseFitViewer = vi.mocked(useFitViewer)
     mockUseFitViewer.mockReturnValue({
-      state: {
-        file: new File(['test'], 'test.fit', { type: 'application/octet-stream' }),
-        result: null,
-        isLoading: false,
-        error: {
-          name: 'FitViewerError',
-          message: 'CRC check failed. The FIT file may be corrupted.',
-          code: 'CRC_ERROR'
-        }
-      },
+      file: ref(new File(['test'], 'test.fit', { type: 'application/octet-stream' })),
+      result: ref(null),
+      isLoading: ref(false),
+      error: ref({
+        name: 'FitViewerError',
+        message: 'CRC check failed. The FIT file may be corrupted.',
+        code: 'CRC_ERROR'
+      }),
       decode: vi.fn(),
       clear: vi.fn()
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -118,20 +113,18 @@ describe('viewer page', () => {
   it('shows decoded results when available', async () => {
     const mockUseFitViewer = vi.mocked(useFitViewer)
     mockUseFitViewer.mockReturnValue({
-      state: {
-        file: new File(['test'], 'activity.fit', { type: 'application/octet-stream' }),
-        result: {
-          messages: [
-            { typeKey: 'fileIdMesgs', type: 'fileId', localMesgNum: 0, fields: [] },
-            { typeKey: 'recordMesgs', type: 'record', localMesgNum: 1, fields: [] }
-          ],
-          messageTypes: ['fileIdMesgs', 'recordMesgs'],
-          profileVersion: { major: 21, minor: 208 },
-          errors: []
-        },
-        isLoading: false,
-        error: null
-      },
+      file: ref(new File(['test'], 'activity.fit', { type: 'application/octet-stream' })),
+      result: ref({
+        messages: [
+          { typeKey: 'fileIdMesgs', type: 'fileId', localMesgNum: 0, fields: [] },
+          { typeKey: 'recordMesgs', type: 'record', localMesgNum: 1, fields: [] }
+        ],
+        messageTypes: ['fileIdMesgs', 'recordMesgs'],
+        profileVersion: { major: 21, minor: 208 },
+        errors: []
+      }),
+      isLoading: ref(false),
+      error: ref(null),
       decode: vi.fn(),
       clear: vi.fn(),
       downloadJson: vi.fn()
@@ -151,12 +144,10 @@ describe('viewer page', () => {
   it('shows file info when file is selected', async () => {
     const mockUseFitViewer = vi.mocked(useFitViewer)
     mockUseFitViewer.mockReturnValue({
-      state: {
-        file: new File(['x'.repeat(1536)], 'test.fit', { type: 'application/octet-stream' }),
-        result: null,
-        isLoading: false,
-        error: null
-      },
+      file: ref(new File(['x'.repeat(1536)], 'test.fit', { type: 'application/octet-stream' })),
+      result: ref(null),
+      isLoading: ref(false),
+      error: ref(null),
       decode: vi.fn(),
       clear: vi.fn()
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
