@@ -16,7 +16,7 @@
   "dependencies": {
     "@garmin/fitsdk": "^21.223.0",
     "@iconify-json/lucide": "^1.2.166",
-    "@iconify-json/simple-icons": "^1.2.106",
+    "@iconify-json/simple-icons": "^1.2.107",
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/seo": "6.2.1",
     "@takumi-rs/core": "^2.23.2",
